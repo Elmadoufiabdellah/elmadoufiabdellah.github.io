@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>abdellahelmadoufi.ai</title>
+<meta name="claude:search" content="A personal website with a blog, a projects page and an about and CV page. The blog holds plain-language guides to tool use with the Claude API, with diagrams and runnable Python code. Dark design with a dotted background and orange accents, like a developer blog or portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+<style>
+:root{color-scheme:dark;--bg:#0c0c0c;--panel:#141414;--line:#262626;--ink:#f2f2f2;--mute:#a3a3a3;--acc:#ff6a1a;--acc2:#ff8a47}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:88px}
+body{margin:0;background:var(--bg) radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/26px 26px;color:var(--ink);font:17px/1.65 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0}
+code,pre{font-family:"Geist Mono",ui-monospace,monospace}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.narrow{max-width:820px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:rgba(12,12,12,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:72px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:21px;letter-spacing:-.02em}
+.brand svg{width:34px;height:34px;flex:none}
+header nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+header nav a{text-decoration:none;color:var(--mute);padding:10px 14px;border-radius:10px;font-size:16px}
+header nav a:hover,header nav a.on{color:var(--ink);background:#1a1a1a}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#140700;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:12px;min-height:44px}
+.btn:hover{background:var(--acc2)}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:760px){header .btn{display:none}header nav{margin-left:0;width:100%;padding-bottom:10px}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="abdellahelmadoufi.ai home">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2l13 7.5v15L17 32 4 24.5v-15z" fill="none" stroke="#ff6a1a" stroke-width="3"/><circle cx="17" cy="17" r="4.5" fill="#f2f2f2"/></svg>
+      abdellahelmadoufi.ai
+    </a>
+    <nav>
+      <a href="#blog" data-nav="blog">Blog</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#about" data-nav="about">About &amp; CV</a>
+    </nav>
+    <a class="btn" href="#loops-and-multiple-tools">Latest post</a>
+  </div>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center;padding:56px 0 72px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:var(--mute);font-size:15px;margin-bottom:28px}
+.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink)}.crumbs i{font-style:normal;opacity:.6}.crumbs b{color:var(--ink);font-weight:500}
+.hero h1{font-size:clamp(40px,6vw,66px);font-weight:700}
+.hero p{color:var(--mute);font-size:19px;max-width:34em;margin:24px 0 32px}
+.hero p a{color:var(--ink);text-decoration-color:var(--acc);text-underline-offset:5px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.term{background:#121212;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 40px 120px -40px rgba(255,106,26,.35)}
+.term .bar{display:flex;align-items:center;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.term .dot{width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.term .pill{height:8px;border-radius:9px;background:#2a2a2a;width:34%}.term .pill.r{margin-left:auto;width:16%}
+.term pre{margin:0;font-size:14px;line-height:1.7;color:#d6d6d6;white-space:pre}
+.k{color:#ff8a47}.f{color:#f2f2f2;font-weight:500}.s{color:#9fd3a4}.c{color:#6c6c6c}
+.status{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.status span{font:13px "Geist Mono",monospace;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#181818;color:var(--mute)}
+.status span b{color:var(--acc);font-weight:500}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-top:32px}}
+</style>
+<main>
+<section class="view" data-view="home">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <nav class="crumbs"><b>Home</b><i>›</i><a href="#blog">Blog</a><i>›</i><span>Claude API</span></nav>
+        <h1>Learning to build with the Claude API, one plain guide at a time</h1>
+        <p>Guides written while working through Anthropic's <a href="https://academy.claude.com/courses/building-with-the-claude-api">Building with the Claude API</a> course: every idea starts with the problem it solves, every code block runs.</p>
+        <div class="cta"><a class="btn" href="#blog">Read the blog</a><a class="btn ghost" href="#about">About &amp; CV</a></div>
+      </div>
+      <div class="term" aria-label="The conversation loop from the latest guide">
+        <div class="bar"><span class="dot"></span><span class="pill"></span><span class="pill r"></span></div>
+<pre><span class="k">def</span> <span class="f">run_conversation</span>(messages):
+    <span class="k">while</span> <span class="k">True</span>:
+        response = chat(messages, tools=tools)
+        add_assistant_message(messages, response)
+
+        <span class="k">if</span> response.stop_reason != <span class="s">"tool_use"</span>:
+            <span class="k">break</span>   <span class="c"># Claude has its answer</span>
+
+        results = run_tools(response)
+        add_user_message(messages, results)
+
+    <span class="k">return</span> messages</pre>
+        <div class="status"><span>lap 1 · <b>tool_use</b></span><span>lap 2 · <b>tool_use</b></span><span>lap 3 · <b>end_turn</b></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.band{padding:64px 0;border-top:1px solid var(--line)}
+.band h2{font-size:clamp(30px,4vw,42px);margin-bottom:10px}
+.band .sub{color:var(--mute);margin:0 0 32px;max-width:40em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.card{display:flex;flex-direction:column;gap:12px;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.card h3{font-size:23px}
+.card p{margin:0;color:var(--mute)}
+.tag{align-self:flex-start;font-size:13px;color:var(--acc);border:1px solid rgba(255,106,26,.4);border-radius:999px;padding:3px 10px}
+.meta{color:var(--mute);font-size:14px;margin-top:auto}
+.blank{border:1.5px dashed #3a3a3a;border-radius:18px;padding:26px;color:var(--mute);background:rgba(20,20,20,.6)}
+.blank b{display:block;color:var(--ink);font-size:19px;margin-bottom:6px}
+.todo{display:inline-block;font-size:13px;color:#140700;background:var(--acc);border-radius:6px;padding:2px 8px;margin-bottom:12px;font-weight:600}
+</style>
+<section class="view" data-view="home">
+  <div class="band"><div class="wrap">
+    <h2>Latest from the blog</h2>
+    <p class="sub">Tool use with Claude, explained from zero.</p>
+    <div class="grid"><a class="card" href="#sending-tool-results">
+  <span class="tag">Claude API · Tool use</span>
+  <h3>How Claude uses your tools: sending results back, from zero</h3>
+  <p>Claude can&#x27;t read your clock and forgets everything between calls. Follow one question from your code to Claude and back, and see why every line of tool-use code exists.</p>
+  <span class="meta">Dec 13, 2026 · 11 min read</span>
+</a>
+<a class="card" href="#loops-and-multiple-tools">
+  <span class="tag">Claude API · Tool use</span>
+  <h3>When Claude needs more tools: loops and multiple tools, from zero</h3>
+  <p>Some questions need several tools, one after the other. Build the loop that keeps answering until Claude stops asking, then give Claude three tools to choose from.</p>
+  <span class="meta">Dec 13, 2026 · 14 min read</span>
+</a></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Projects</h2>
+    <p class="sub">Things I build along the way.</p>
+    <div class="grid">
+      <div class="blank"><span class="todo">To fill in</span><b>Your first project</b>Its name, one sentence on what it does, and a link.</div>
+      <div class="blank"><span class="todo">To fill in</span><b>Your second project</b>Add as many as you like on the Projects page.</div>
+    </div>
+  </div></div>
+</section>
+
+<section class="view" data-view="blog" hidden>
+  <div class="wrap">
+    <div style="padding:56px 0 24px">
+      <nav class="crumbs"><a href="#home">Home</a><i>›</i><b>Blog</b></nav>
+      <h1 style="font-size:clamp(40px,6vw,62px)">Blog</h1>
+      <p class="sub" style="color:var(--mute);font-size:19px;max-width:36em">Plain-language guides to building with the Claude API. Each one starts with the problem, then the code that solves it.</p>
+    </div>
+    <div class="grid" style="padding-bottom:72px"><a class="card" href="#sending-tool-results">
+  <span class="tag">Claude API · Tool use</span>
+  <h3>How Claude uses your tools: sending results back, from zero</h3>
+  <p>Claude can&#x27;t read your clock and forgets everything between calls. Follow one question from your code to Claude and back, and see why every line of tool-use code exists.</p>
+  <span class="meta">Dec 13, 2026 · 11 min read</span>
+</a>
+<a class="card" href="#loops-and-multiple-tools">
+  <span class="tag">Claude API · Tool use</span>
+  <h3>When Claude needs more tools: loops and multiple tools, from zero</h3>
+  <p>Some questions need several tools, one after the other. Build the loop that keeps answering until Claude stops asking, then give Claude three tools to choose from.</p>
+  <span class="meta">Dec 13, 2026 · 14 min read</span>
+</a></div>
+  </div>
+</section>
+
+<style>
+.post{padding:48px 0 80px}
+.post h1{font-size:clamp(36px,5.4vw,56px);font-weight:700}
+.post .meta{margin:16px 0 28px}
+.lead p{font-size:20px;color:#d4d4d4}
+.toc{display:flex;gap:8px;padding:14px 0 18px;margin:8px 0 24px;border-block:1px solid var(--line)}
+.toc a{flex:none;text-decoration:none;font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.toc a:hover{color:var(--ink);border-color:var(--acc)}
+@media(min-width:900px){.toc{position:sticky;top:72px;background:rgba(12,12,12,.94);z-index:2}}
+article{color:#dcdcdc}
+article h2{font-size:clamp(26px,3.4vw,34px);color:var(--ink);margin:56px 0 16px}
+article h3{font-size:21px;color:var(--ink);margin:36px 0 10px}
+article p{margin:0 0 18px}
+article strong{color:var(--ink)}
+article a{text-decoration-color:var(--acc);text-underline-offset:4px}
+article :not(pre)>code{background:#1d1d1d;border:1px solid #2b2b2b;border-radius:6px;padding:1px 6px;font-size:.88em;color:#ffb48a}
+article pre{position:relative;background:#111!important;border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 10px;font-size:14px;line-height:1.6}
+article pre code.hljs{background:none;padding:0}
+.cap{color:var(--mute);font-size:15px}
+.copy{position:absolute;top:10px;right:10px;font:13px Geist,sans-serif;color:var(--mute);background:#1c1c1c;border:1px solid #333;border-radius:8px;padding:6px 10px;min-height:32px;cursor:pointer}
+.copy:hover{color:var(--ink)}
+figure{margin:28px 0;background:#111;border:1px solid var(--line);border-radius:16px;padding:12px}
+figure svg{display:block;width:100%;height:auto}
+article ul,article ol{padding-left:1.3em;margin:0 0 18px}article li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:0 0 10px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink);font-weight:600;border-bottom-color:#3a3a3a}
+.footnote{margin-top:48px;font-size:15px;color:var(--mute)}.footnote hr{border:0;border-top:1px solid var(--line)}
+.prevnext{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:56px}
+.pn{display:block;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel)}
+.pn span{display:block;color:var(--acc);font-size:14px;margin-bottom:4px}.pn.next{text-align:right}
+.pn:hover{border-color:var(--acc)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section class="view post" data-view="sending-tool-results" hidden>
+  <div class="wrap narrow">
+    <nav class="crumbs"><a href="#home">Home</a><i>›</i><a href="#blog">Blog</a><i>›</i><b>Claude API · Tool use</b></nav>
+    <h1>How Claude uses your tools: sending results back, from zero</h1>
+    <p class="meta">Dec 13, 2026 · 11 min read</p>
+    <div class="lead"><p>Claude can't read your clock, and it forgets everything between calls. Those two problems explain every line of tool-use code. This guide follows one question, <em>"What is the time?"</em>, from your code to Claude and back again.</p>
+</div>
+    <nav class="toc scroll"><a href="#" data-to="p1-1-the-problem-claude-can-t-see-your-world">1. The problem: Claude can&#x27;t see your world</a><a href="#" data-to="p1-2-the-second-problem-claude-forgets-everything">2. The second problem: Claude forgets everything</a><a href="#" data-to="p1-3-what-you-prepare-before-calling-claude">3. What you prepare before calling Claude</a><a href="#" data-to="p1-4-the-whole-trip-in-one-picture">4. The whole trip in one picture</a><a href="#" data-to="p1-5-step-1-claude-asks-for-the-tool">5. Step 1: Claude asks for the tool</a><a href="#" data-to="p1-6-step-2-your-code-does-the-work">6. Step 2: your code does the work</a><a href="#" data-to="p1-7-step-3-hand-the-result-back">7. Step 3: hand the result back</a><a href="#" data-to="p1-8-the-whole-thing-start-to-finish">8. The whole thing, start to finish</a><a href="#" data-to="p1-9-six-mix-ups-and-how-to-spot-them">9. Six mix-ups, and how to spot them</a><a href="#" data-to="p1-10-what-comes-next">10. What comes next</a></nav>
+    <article><h2 id="p1-1-the-problem-claude-can-t-see-your-world">1. The problem: Claude can't see your world</h2>
+<p>Claude knows a lot. But it only knows two things: what it learned in training, and what you put in the request.</p>
+<p>Ask it <em>"What is the time?"</em> and it's stuck. It has no clock. It can't open your calendar, your database or a weather service either.</p>
+<p>So we give Claude a way to ask for help. You tell it: <em>"If you need the time, there is a tool called <code>get_current_datetime</code>. Ask for it."</em></p>
+<p>When Claude needs the time, it asks. Your code reads the clock and tells Claude what it says. Then Claude answers the user.</p>
+<p>That's all tool use is.</p>
+<p>Think of a friend on the phone who can't see your room. They can't read your clock, but they can say <em>"go look at the clock and tell me what it says"</em>.<sup id="fnref-p1-2-1"><a class="footnote-ref" href="#fn-p1-2-1">1</a></sup></p>
+<p><strong>The rule here is: Claude never runs your code. It asks for a tool, and your code runs it.</strong></p>
+<h2 id="p1-2-the-second-problem-claude-forgets-everything">2. The second problem: Claude forgets everything</h2>
+<p>Every API call starts from zero. The API keeps nothing between calls.</p>
+<p>That sounds like a small detail. It's the reason for half the code in this lesson.</p>
+<p>Because Claude forgets, <strong>your code keeps the conversation.</strong> It's a plain Python list called <code>messages</code>, and you send the whole list on every call.</p>
+<pre><code class="language-python">messages = [
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;What is the time, formatted as HH:MM?&quot;},
+]
+</code></pre>
+<p class="cap"><em>The conversation before the first call: one message.</em></p>
+<p>Each message has a <code>role</code>, who said it, and <code>content</code>, what was said. In this lesson there are two roles:</p>
+<ul>
+<li><code>user</code>: you, and anything your code sends</li>
+<li><code>assistant</code>: Claude</li>
+</ul>
+<p>The system prompt isn't a message; it goes in its own <code>system=</code> setting.</p>
+<p><strong>What isn't in <code>messages</code> doesn't exist for Claude.</strong> Keep that sentence in mind. It explains why steps 1 and 3 look the way they do.</p>
+<h2 id="p1-3-what-you-prepare-before-calling-claude">3. What you prepare before calling Claude</h2>
+<p>You write three things before the first call. They have different jobs, and mixing them up causes most of the confusion in this lesson.</p>
+<h3 id="p1-3-1-the-tool-function-the-real-work">3.1 The tool function: the real work</h3>
+<pre><code class="language-python">def get_current_datetime(date_format=&quot;%Y-%m-%d %H:%M:%S&quot;):
+    return datetime.now().strftime(date_format)
+</code></pre>
+<p class="cap"><em>A normal Python function. Call it with <code>"%H:%M"</code> and you get something like <code>"18:05"</code>.</em></p>
+<p>Claude never sees this code.</p>
+<h3 id="p1-3-2-the-tool-schema-the-label-claude-reads">3.2 The tool schema: the label Claude reads</h3>
+<p>Claude can't read your function, so you describe it in a dictionary. That's the <strong>schema</strong>.</p>
+<pre><code class="language-python">get_current_datetime_schema = {
+    &quot;name&quot;: &quot;get_current_datetime&quot;,
+    &quot;description&quot;: &quot;Get the current local date and time.&quot;,
+    &quot;input_schema&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+            &quot;date_format&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;Python strftime format, e.g. %H:%M&quot;},
+        },
+    },
+}
+
+tools = [get_current_datetime_schema]
+</code></pre>
+<p class="cap"><em>The schema: the tool's name, what it does, and what inputs it takes.</em></p>
+<p>It works like the label under a button. Claude reads the label and decides whether to press the button. It never sees the wiring.</p>
+<p><code>name</code> should match the function, and <code>input_schema</code> should list the function's parameters. If they don't match, Claude will ask for something your code can't run.</p>
+<h3 id="p1-3-3-the-helpers-bookkeeping">3.3 The helpers: bookkeeping</h3>
+<pre><code class="language-python">def add_user_message(messages, content):
+    messages.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: content})
+
+def add_assistant_message(messages, content):
+    messages.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: content})
+
+def text_from(reply):
+    return &quot;\n&quot;.join(block.text for block in reply.content if block.type == &quot;text&quot;)
+</code></pre>
+<p class="cap"><em>Helpers add messages to the list and pull the words out of a reply. They have nothing to do with the tool.</em></p>
+<p><code>content</code> can be a string, like your question, or a list of blocks, like Claude's reply or your results. Chapter 5 explains blocks.</p>
+<p><strong>The tool function does the work. The schema describes it. The helpers keep the notes.</strong> Only the schema is sent to Claude.</p>
+<h2 id="p1-4-the-whole-trip-in-one-picture">4. The whole trip in one picture</h2>
+<p>Here is the full trip for one question, asked at 18:05. Read it top to bottom.</p>
+<figure><svg class="dia" viewBox="0 0 760 496" role="img" aria-label="Claude asks, your code answers: one question takes two calls" font-size="13"><defs><marker id="trip-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6f6f6f"></path></marker></defs><text x="24" y="34" font-size="15" font-weight="600" fill="#f1f1f1">Claude asks, your code answers: one question takes two calls</text><g fill="none" stroke="#3c3c3c" stroke-width="1.25" stroke-dasharray="4 4"><path d="M170 96V232"></path><path d="M170 304V428"></path><path d="M590 96V232"></path><path d="M590 288V420"></path></g><g><rect x="70" y="56" width="200" height="40" rx="8" fill="none" stroke="#6f6f6f" stroke-width="1.25"></rect><text x="170" y="80" text-anchor="middle" font-weight="600" fill="#f1f1f1">Your code</text></g><g><rect x="490" y="56" width="200" height="40" rx="8" fill="none" stroke="#6f6f6f" stroke-width="1.25"></rect><text x="590" y="80" text-anchor="middle" font-weight="600" fill="#f1f1f1">Claude (the API)</text></g><g fill="none" stroke="#6f6f6f" stroke-width="1.25"><path d="M170 144H588" marker-end="url(#trip-arrow)"></path><path d="M590 204H172" marker-end="url(#trip-arrow)"></path><path d="M170 344H588" marker-end="url(#trip-arrow)"></path><path d="M590 404H172" marker-end="url(#trip-arrow)"></path></g><text x="380" y="136" text-anchor="middle" fill="#f1f1f1">1 · call 1: your question + tools</text><text x="380" y="196" text-anchor="middle" fill="#f1f1f1">2 · reply: tool_use block, stop_reason 'tool_use'</text><g><rect x="40" y="232" width="260" height="72" rx="8" fill="none" stroke="#6f6f6f" stroke-width="1.25"></rect><text x="52" y="256" font-weight="600" fill="#f1f1f1">3 · your code runs the tool</text><text x="52" y="272" fill="#f1f1f1">get_current_datetime('%H:%M')</text><text x="52" y="288" fill="#f1f1f1">→ answer slip: '18:05'</text></g><g><rect x="470" y="232" width="240" height="56" rx="8" fill="#1b1b1b" stroke="#3c3c3c" stroke-width="1.25" stroke-dasharray="4 4"></rect><text x="590" y="256" text-anchor="middle" font-size="11.5" fill="#a8a8a8">Claude waits.</text><text x="590" y="272" text-anchor="middle" font-size="11.5" fill="#a8a8a8">It keeps no memory of call 1.</text></g><text x="380" y="336" text-anchor="middle" fill="#f1f1f1">4 · call 2: all 3 messages + tools</text><text x="380" y="396" text-anchor="middle" fill="#f1f1f1">5 · reply: text block, stop_reason 'end_turn'</text><g><rect x="40" y="428" width="260" height="44" rx="8" fill="#ff6a1a" fill-opacity="0.12" stroke="#ff6a1a" stroke-width="2"></rect><text x="52" y="454" font-weight="600" fill="#f1f1f1">6 · print: It's 18:05.</text></g></svg></figure>
+
+<p>One question, two calls, and your code does the work in between. The next three chapters zoom into each step.</p>
+<h2 id="p1-5-step-1-claude-asks-for-the-tool">5. Step 1: Claude asks for the tool</h2>
+<p>The first call sends your question and the tool list. What comes back is not an answer yet.</p>
+<h3 id="p1-5-1-the-first-call">5.1 The first call</h3>
+<pre><code class="language-python">response = client.messages.create(
+    model=&quot;claude-sonnet-5-5&quot;,
+    max_tokens=1000,
+    messages=messages,
+    tools=tools,
+)
+</code></pre>
+<p class="cap"><em>Call 1: the question plus the tool list.</em></p>
+<p>Without <code>tools=tools</code>, Claude doesn't know the tool exists. It would just tell you it can't know the time.</p>
+<h3 id="p1-5-2-the-reply-is-a-request-not-an-answer">5.2 The reply is a request, not an answer</h3>
+<p>You might expect <em>"It's 18:05."</em> You get an order instead:</p>
+<pre><code>stop_reason: &quot;tool_use&quot;
+content:
+  [thinking]  thinking: &quot;&quot;
+  [tool_use]  id:    &quot;toolu_01A&quot;
+              name:  &quot;get_current_datetime&quot;
+              input: {&quot;date_format&quot;: &quot;%H:%M&quot;}
+</code></pre>
+<p class="cap"><em>Claude's reply to call 1. No answer, only a request. Real ids are longer.</em><sup id="fnref-p1-2-2"><a class="footnote-ref" href="#fn-p1-2-2">2</a></sup></p>
+<p><code>content</code> is a list of <strong>blocks</strong>. A block is one piece of the reply, and each one has a <code>type</code>:</p>
+<ul>
+<li><code>text</code>: words for the user, in <code>block.text</code></li>
+<li><code>tool_use</code>: a request to run a tool, with <code>block.id</code>, <code>block.name</code> and <code>block.input</code></li>
+<li><code>thinking</code>: Claude thinking before it acts. On Sonnet 5.5 thinking is on by default, and its text comes back empty unless you ask for it.</li>
+</ul>
+<p>One reply can hold several blocks: some thinking, a sentence, and one or more tool requests. Their order isn't fixed, and any of them can be missing.</p>
+<p><strong>So never write <code>response.content[0].text</code>. Loop over the blocks and check <code>block.type</code>.</strong> A <code>thinking</code> or <code>tool_use</code> block has no <code>.text</code>, so the shortcut crashes.</p>
+<h3 id="p1-5-3-stop-reason-why-claude-stopped">5.3 stop_reason: why Claude stopped</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th><code>stop_reason</code></th>
+<th>What Claude is saying</th>
+<th>What your code does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"tool_use"</code></td>
+<td>"I need a tool, and I'm waiting."</td>
+<td>Go to step 2</td>
+</tr>
+<tr>
+<td><code>"end_turn"</code></td>
+<td>"I'm done."</td>
+<td>Print the text</td>
+</tr>
+<tr>
+<td><code>"max_tokens"</code></td>
+<td>"I ran out of room."</td>
+<td>Raise <code>max_tokens</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>While learning, you print it. In real code, an <code>if</code> on <code>stop_reason</code> decides what happens next.</p>
+<h3 id="p1-5-4-write-it-down">5.4 Write it down</h3>
+<p>Claude will forget its own request (chapter 2). So your code saves it:</p>
+<pre><code class="language-python">add_assistant_message(messages, response.content)
+</code></pre>
+<pre><code>1. user       &quot;What is the time, formatted as HH:MM?&quot;
+2. assistant  [thinking] [tool_use id &quot;toolu_01A&quot; ...]
+</code></pre>
+<p class="cap"><em>The conversation after step 1: two messages.</em></p>
+<p><strong>Save <code>response.content</code>, the whole list, not just the text.</strong> In step 3 your result has to answer the <code>tool_use</code> block, so that block must be in the history. Thinking blocks go back too, unchanged.</p>
+<h2 id="p1-6-step-2-your-code-does-the-work">6. Step 2: your code does the work</h2>
+<p>Claude is waiting. Nothing is sent to the API in this step. It all happens on your side.</p>
+<h3 id="p1-6-1-read-the-order">6.1 Read the order</h3>
+<p>The <code>tool_use</code> block is like an order ticket. It tells your code everything it needs:</p>
+<ul>
+<li><code>block.name</code>: which function to run</li>
+<li><code>block.input</code>: the arguments, as a dictionary, such as <code>{"date_format": "%H:%M"}</code></li>
+<li><code>block.id</code>: the ticket number, so your answer can say which order it fills</li>
+</ul>
+<p>That's why <code>run_tool</code> takes the block as its input. The block holds everything step 2 needs.</p>
+<h3 id="p1-6-2-run-it">6.2 Run it</h3>
+<pre><code class="language-python">def run_tool(block):
+    try:
+        if block.name == &quot;get_current_datetime&quot;:
+            output = get_current_datetime(**block.input)
+        else:
+            raise ValueError(f&quot;Unknown tool: {block.name}&quot;)
+        is_error = False
+    except Exception as error:
+        output = f&quot;Error: {error}&quot;
+        is_error = True
+
+    return {
+        &quot;type&quot;: &quot;tool_result&quot;,
+        &quot;tool_use_id&quot;: block.id,
+        &quot;content&quot;: str(output),
+        &quot;is_error&quot;: is_error,
+    }
+</code></pre>
+<p class="cap"><em><code>run_tool</code>: pick the function by name, run it, and pack the output into an answer slip.</em></p>
+<p>The two stars in <code>**block.input</code> unpack the dictionary. <code>{"date_format": "%H:%M"}</code> becomes <code>date_format="%H:%M"</code>. Without them, the whole dictionary lands in <code>date_format</code> and the function breaks.</p>
+<h3 id="p1-6-3-write-the-answer-slip">6.3 Write the answer slip</h3>
+<p><code>run_tool</code> doesn't return just <code>"18:05"</code>. It returns a <strong>tool_result</strong> block:</p>
+<pre><code>{&quot;type&quot;: &quot;tool_result&quot;, &quot;tool_use_id&quot;: &quot;toolu_01A&quot;, &quot;content&quot;: &quot;18:05&quot;, &quot;is_error&quot;: False}
+</code></pre>
+<p class="cap"><em>The answer slip for ticket toolu_01A.</em></p>
+<ul>
+<li><code>tool_use_id</code>: the ticket number, copied from <code>block.id</code></li>
+<li><code>content</code>: the output, as text</li>
+<li><code>is_error</code>: <code>True</code> if the tool failed, so Claude knows not to trust the content</li>
+</ul>
+<p><strong>The rule here is: <code>tool_use_id</code> must be <code>block.id</code>.</strong> It's the only thing that links your answer to Claude's request. The tool's name won't do, because Claude can ask for the same tool twice.</p>
+<h3 id="p1-6-4-several-orders-at-once">6.4 Several orders at once</h3>
+<p>Claude can ask for more than one tool in a single reply, so you loop:</p>
+<pre><code class="language-python">tool_results = []
+for block in response.content:
+    if block.type == &quot;tool_use&quot;:
+        tool_results.append(run_tool(block))
+</code></pre>
+<p class="cap"><em>One answer slip per order, collected in a list.</em></p>
+<h2 id="p1-7-step-3-hand-the-result-back">7. Step 3: hand the result back</h2>
+<p>You have the answer slip. Now Claude needs to read it, and Claude remembers nothing. So you send the whole story again.</p>
+<h3 id="p1-7-1-as-a-user-message">7.1 As a user message</h3>
+<p>There is no <code>tool</code> role. The result comes from your side of the conversation, so it goes in a <code>user</code> message.</p>
+<pre><code class="language-python">add_user_message(messages, tool_results)
+</code></pre>
+<pre><code>1. user       &quot;What is the time, formatted as HH:MM?&quot;
+2. assistant  [thinking] [tool_use id &quot;toolu_01A&quot; ...]
+3. user       [tool_result tool_use_id &quot;toolu_01A&quot;, content &quot;18:05&quot;]
+</code></pre>
+<p class="cap"><em>The conversation sent in call 2: the question, Claude's request, your answer.</em></p>
+<p>Read it like a play script. You asked. Claude said <em>"check the clock, please"</em>. You said <em>"it's 18:05"</em>. Now Claude can answer.</p>
+<h3 id="p1-7-2-the-second-call">7.2 The second call</h3>
+<pre><code class="language-python">final = client.messages.create(
+    model=&quot;claude-sonnet-5-5&quot;,
+    max_tokens=1000,
+    messages=messages,
+    tools=tools,
+)
+
+print(final.stop_reason)   # end_turn
+print(text_from(final))    # It's 18:05.
+</code></pre>
+<p class="cap"><em>Call 2: the whole conversation, and the tools again.</em></p>
+<p>Why all three messages? Claude forgot everything (chapter 2). It needs its own question and its own request to understand your answer.</p>
+<p>Why <code>tools</code> again? The history mentions the tool, so Claude needs the schema to make sense of it.</p>
+<p><strong>Every call carries the full conversation and the full tool list.</strong></p>
+<p>This time <code>stop_reason</code> is <code>"end_turn"</code>: Claude is done, and the reply holds a <code>text</code> block with the answer.</p>
+<h2 id="p1-8-the-whole-thing-start-to-finish">8. The whole thing, start to finish</h2>
+<p>Here is everything from chapters 3 to 7 as one program. Nothing new: each part is labelled with the chapter that explains it.</p>
+<pre><code class="language-python">from datetime import datetime
+import anthropic
+
+client = anthropic.Anthropic()          # reads ANTHROPIC_API_KEY
+model = &quot;claude-sonnet-5-5&quot;
+
+# The tool function: the real work (3.1)
+def get_current_datetime(date_format=&quot;%Y-%m-%d %H:%M:%S&quot;):
+    return datetime.now().strftime(date_format)
+
+# The schema: the label Claude reads (3.2)
+tools = [{
+    &quot;name&quot;: &quot;get_current_datetime&quot;,
+    &quot;description&quot;: &quot;Get the current local date and time.&quot;,
+    &quot;input_schema&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+            &quot;date_format&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;Python strftime format, e.g. %H:%M&quot;},
+        },
+    },
+}]
+
+# The helpers: bookkeeping (3.3)
+def add_user_message(messages, content):
+    messages.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: content})
+
+def add_assistant_message(messages, content):
+    messages.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: content})
+
+def text_from(reply):
+    return &quot;\n&quot;.join(block.text for block in reply.content if block.type == &quot;text&quot;)
+
+# Runs one tool request and writes the answer slip (6.2)
+def run_tool(block):
+    try:
+        if block.name == &quot;get_current_datetime&quot;:
+            output = get_current_datetime(**block.input)
+        else:
+            raise ValueError(f&quot;Unknown tool: {block.name}&quot;)
+        is_error = False
+    except Exception as error:
+        output = f&quot;Error: {error}&quot;
+        is_error = True
+    return {
+        &quot;type&quot;: &quot;tool_result&quot;,
+        &quot;tool_use_id&quot;: block.id,
+        &quot;content&quot;: str(output),
+        &quot;is_error&quot;: is_error,
+    }
+
+# Step 1: Claude asks for the tool (5)
+messages = []
+add_user_message(messages, &quot;What is the time, formatted as HH:MM?&quot;)
+response = client.messages.create(
+    model=model, max_tokens=1000, messages=messages, tools=tools
+)
+add_assistant_message(messages, response.content)   # save the whole reply
+
+if response.stop_reason == &quot;tool_use&quot;:
+    # Step 2: your code does the work (6)
+    tool_results = []
+    for block in response.content:
+        if block.type == &quot;tool_use&quot;:
+            tool_results.append(run_tool(block))
+
+    # Step 3: hand the result back (7)
+    add_user_message(messages, tool_results)
+    final = client.messages.create(
+        model=model, max_tokens=1000, messages=messages, tools=tools
+    )
+    print(text_from(final))
+else:
+    print(text_from(response))   # Claude answered without the tool
+</code></pre>
+<p class="cap"><em>A complete program. Save it as a <code>.py</code> file and run it with your API key set.</em></p>
+<p>Notice the <code>if</code>. That's <code>stop_reason</code> doing its job (5.3): your code only runs the tool when Claude asked for one.</p>
+<h2 id="p1-9-six-mix-ups-and-how-to-spot-them">9. Six mix-ups, and how to spot them</h2>
+<p>Most tool-use bugs are one of these six. Each one breaks a rule from the chapters above.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>What you see</th>
+<th>What went wrong</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude says it can't know the time</td>
+<td>No <code>tools=tools</code> in call 1, so Claude doesn't know the tool exists</td>
+<td>Pass <code>tools</code> (5.1)</td>
+</tr>
+<tr>
+<td>An API error: a <code>tool_result</code> has no matching <code>tool_use</code></td>
+<td>You saved only the text of Claude's reply, or nothing</td>
+<td><code>add_assistant_message(messages, response.content)</code> (5.4)</td>
+</tr>
+<tr>
+<td>An API error about the role</td>
+<td>You sent the result with role <code>"tool"</code></td>
+<td>Use role <code>"user"</code> (7.1)</td>
+</tr>
+<tr>
+<td>An API error about <code>tool_use_id</code></td>
+<td><code>tool_use_id</code> holds something other than the block's id, such as <code>block.name</code></td>
+<td><code>"tool_use_id": block.id</code> (6.3)</td>
+</tr>
+<tr>
+<td><code>AttributeError</code>: no attribute <code>text</code></td>
+<td>You read <code>response.content[0].text</code>, but the first block was thinking or tool_use</td>
+<td>Loop and check <code>block.type</code> (5.2)</td>
+</tr>
+<tr>
+<td>A <code>TypeError</code> inside your tool</td>
+<td>You called <code>get_current_datetime(block.input)</code>, without the two stars</td>
+<td><code>get_current_datetime(**block.input)</code> (6.2)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="cap"><em>Six mix-ups. Read the symptom first: the error usually tells you which rule was broken.</em></p>
+<h2 id="p1-10-what-comes-next">10. What comes next</h2>
+<p>In this lesson Claude asked for one tool, once. Real conversations aren't that tidy.</p>
+<p>After reading your result, Claude may ask for another tool. Then steps 2 and 3 repeat, and the <code>if</code> from chapter 8 becomes a <code>while</code> loop that keeps going until <code>stop_reason</code> is <code>"end_turn"</code>. That's the next lesson: multi-turn conversations with tools.</p>
+<p>After that, you give Claude several tools. <code>tools</code> gets more schemas, and <code>run_tool</code> uses <code>block.name</code> to pick the right function.</p>
+<p>Same trip. More laps.</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn-p1-2-1">
+<p>A very smart friend. Very polite. Still never coming into your room.&#160;<a class="footnote-backref" href="#fnref-p1-2-1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn-p1-2-2">
+<p>Something like toolu_01A2b3C4d5E6f7G8h9. Nobody memorizes these; your code copies them.&#160;<a class="footnote-backref" href="#fnref-p1-2-2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div></article>
+    <div class="prevnext"><a class="pn next" href="#loops-and-multiple-tools"><span>Next</span>When Claude needs more tools: loops and multiple tools, from zero</a></div>
+  </div>
+</section>
+<section class="view post" data-view="loops-and-multiple-tools" hidden>
+  <div class="wrap narrow">
+    <nav class="crumbs"><a href="#home">Home</a><i>›</i><a href="#blog">Blog</a><i>›</i><b>Claude API · Tool use</b></nav>
+    <h1>When Claude needs more tools: loops and multiple tools, from zero</h1>
+    <p class="meta">Dec 13, 2026 · 14 min read</p>
+    <div class="lead"><p>The last guide followed one question, one tool and two calls. Real questions need more. <em>"What day is 103 days from today?"</em> takes two tools, one after the other. This guide covers the next three lessons: multi-turn conversations with tools, implementing multiple turns, and using multiple tools.</p>
+</div>
+    <nav class="toc scroll"><a href="#" data-to="p2-1-the-problem-one-tool-call-isn-t-always-enough">1. The problem: one tool call isn&#x27;t always enough</a><a href="#" data-to="p2-2-the-idea-keep-going-until-claude-stops-asking">2. The idea: keep going until Claude stops asking</a><a href="#" data-to="p2-3-getting-ready-helpers-that-keep-every-block">3. Getting ready: helpers that keep every block</a><a href="#" data-to="p2-4-run-conversation-the-loop-in-code">4. run_conversation: the loop in code</a><a href="#" data-to="p2-5-run-tools-one-answer-slip-per-request">5. run_tools: one answer slip per request</a><a href="#" data-to="p2-6-run-tool-the-switchboard">6. run_tool: the switchboard</a><a href="#" data-to="p2-7-adding-more-tools">7. Adding more tools</a><a href="#" data-to="p2-8-one-conversation-lap-by-lap">8. One conversation, lap by lap</a><a href="#" data-to="p2-9-the-whole-program">9. The whole program</a><a href="#" data-to="p2-10-mix-ups-and-how-to-spot-them">10. Mix-ups, and how to spot them</a><a href="#" data-to="p2-11-what-comes-next">11. What comes next</a></nav>
+    <article><h2 id="p2-1-the-problem-one-tool-call-isn-t-always-enough">1. The problem: one tool call isn't always enough</h2>
+<p>In the last guide, Claude needed one thing: the time. One request, one answer, done.</p>
+<p>Now ask: <em>"What day is 103 days from today?"</em></p>
+<p>Claude needs two tools for that, <strong>one after the other</strong>:</p>
+<ol>
+<li><code>get_current_datetime</code> to find out what today is</li>
+<li><code>add_duration_to_datetime</code> to add 103 days to it</li>
+</ol>
+<p>Claude can't ask for both at once, because it needs the first answer to write the second request. It doesn't know which date to add 103 days to until your code tells it what today is.</p>
+<p>So the conversation goes back and forth more than once:</p>
+<pre><code>you     &quot;What day is 103 days from today?&quot;
+Claude  please run get_current_datetime
+you     &quot;2026-12-13&quot;
+Claude  please run add_duration_to_datetime(&quot;2026-12-13&quot;, 103 days)
+you     &quot;Friday, March 26, 2027&quot;
+Claude  &quot;103 days from today is Friday, March 26, 2027.&quot;
+</code></pre>
+<p class="cap"><em>Two tool requests, one after the other, before the answer.</em></p>
+<p>Why not let Claude add the days itself? Date arithmetic is easy to get wrong in your head, and Claude is no exception.<sup id="fnref-p2-2-1"><a class="footnote-ref" href="#fn-p2-2-1">1</a></sup> A tool gets it right every time.</p>
+<p><strong>The rule here is: you can't know in advance how many tools Claude will need.</strong> Your code has to keep answering until Claude stops asking.</p>
+<h2 id="p2-2-the-idea-keep-going-until-claude-stops-asking">2. The idea: keep going until Claude stops asking</h2>
+<p>You already know one lap: ask, run the tool, hand the result back. The new idea is just to <strong>repeat the lap</strong>.</p>
+<p>After each reply, your code asks one question: <em>is Claude asking for a tool?</em> If yes, do the work and go round again. If no, Claude has its answer, so stop.</p>
+<figure><svg class="dia" viewBox="0 0 760 372" role="img" aria-label="The loop keeps answering until Claude stops asking for tools" font-size="13"><defs><marker id="loop-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6f6f6f"></path></marker></defs><text x="24" y="34" font-size="15" font-weight="600" fill="#f1f1f1">The loop keeps answering until Claude stops asking for tools</text><g fill="none" stroke="#6f6f6f" stroke-width="1.25"><path d="M110 116V170" marker-end="url(#loop-arrow)"></path><path d="M185 200H223" marker-end="url(#loop-arrow)"></path><path d="M375 200H416" marker-end="url(#loop-arrow)"></path><path d="M562 200H596" marker-end="url(#loop-arrow)"></path><path d="M490 240V290" marker-end="url(#loop-arrow)"></path><path d="M415 320H377" marker-end="url(#loop-arrow)"></path><path d="M225 320H110V230" marker-end="url(#loop-arrow)"></path></g><g><rect x="24" y="76" width="172" height="40" rx="8" fill="none" fill-opacity="1" stroke="#6f6f6f" stroke-width="1.25"></rect><text x="110" y="100" text-anchor="middle" fill="#f1f1f1">messages = [question]</text></g><g><rect x="35" y="172" width="150" height="56" rx="8" fill="none" fill-opacity="1" stroke="#6f6f6f" stroke-width="1.25"></rect><text x="110" y="196" text-anchor="middle" font-weight="600" fill="#f1f1f1">1 · ask</text><text x="110" y="214" text-anchor="middle" font-size="11.5" fill="#f1f1f1">chat(messages, tools)</text></g><g><rect x="225" y="172" width="150" height="56" rx="8" fill="none" fill-opacity="1" stroke="#6f6f6f" stroke-width="1.25"></rect><text x="300" y="196" text-anchor="middle" font-weight="600" fill="#f1f1f1">2 · write it down</text><text x="300" y="214" text-anchor="middle" font-size="11.5" fill="#f1f1f1">add_assistant_message</text></g><g><polygon points="418,200 490,160 562,200 490,240" fill="none" stroke="#6f6f6f" stroke-width="1.25"></polygon><text x="490" y="197" text-anchor="middle" font-size="11.5" fill="#f1f1f1">stop_reason</text><text x="490" y="212" text-anchor="middle" font-size="11.5" fill="#f1f1f1">== 'tool_use'?</text></g><g><rect x="600" y="172" width="140" height="56" rx="8" fill="#ff6a1a" fill-opacity="0.12" stroke="#ff6a1a" stroke-width="2"></rect><text x="670" y="196" text-anchor="middle" font-weight="600" fill="#f1f1f1">Done</text><text x="670" y="214" text-anchor="middle" font-size="11.5" fill="#f1f1f1">print the answer</text></g><g><rect x="415" y="292" width="150" height="56" rx="8" fill="none" fill-opacity="1" stroke="#6f6f6f" stroke-width="1.25"></rect><text x="490" y="316" text-anchor="middle" font-weight="600" fill="#f1f1f1">3 · do the work</text><text x="490" y="334" text-anchor="middle" font-size="11.5" fill="#f1f1f1">run_tools(reply)</text></g><g><rect x="225" y="292" width="150" height="56" rx="8" fill="none" fill-opacity="1" stroke="#6f6f6f" stroke-width="1.25"></rect><text x="300" y="316" text-anchor="middle" font-weight="600" fill="#f1f1f1">4 · hand it back</text><text x="300" y="334" text-anchor="middle" font-size="11.5" fill="#f1f1f1">add_user_message</text></g><text x="500" y="270" font-size="11.5" fill="#a8a8a8">yes</text><text x="580" y="192" text-anchor="middle" font-size="11.5" fill="#a8a8a8">no</text><text x="168" y="312" text-anchor="middle" font-size="11.5" fill="#a8a8a8">next lap</text></svg></figure>
+
+<p>Each lap is one API call. The loop doesn't know in advance how many laps there will be; <code>stop_reason</code> decides.</p>
+<p><strong>The rule here is: keep looping while <code>stop_reason</code> is <code>"tool_use"</code>. Stop on anything else.</strong></p>
+<h2 id="p2-3-getting-ready-helpers-that-keep-every-block">3. Getting ready: helpers that keep every block</h2>
+<p>The loop will call Claude many times, so the helpers get a small upgrade. Nothing new in spirit: they still just do the bookkeeping.</p>
+<h3 id="p2-3-1-chat-one-place-that-calls-the-api">3.1 chat: one place that calls the API</h3>
+<pre><code class="language-python">def chat(messages, system=None, tools=None):
+    params = {&quot;model&quot;: model, &quot;max_tokens&quot;: 1000, &quot;messages&quot;: messages}
+    if tools:
+        params[&quot;tools&quot;] = tools
+    if system:
+        params[&quot;system&quot;] = system
+    return client.messages.create(**params)
+</code></pre>
+<p class="cap"><em><code>chat</code> sends the conversation and returns Claude's whole reply.</em></p>
+<p>Two things to notice:</p>
+<ul>
+<li>It returns the <strong>whole message</strong>, not just the text. The loop needs <code>stop_reason</code> and every block.</li>
+<li><code>tools</code> and <code>system</code> are only added when you pass them. <code>**params</code> unpacks the dictionary into <code>create(...)</code>, the same trick as <code>**block.input</code> in the last guide.</li>
+</ul>
+<h3 id="p2-3-2-add-user-message-and-add-assistant-message-accept-anything">3.2 add_user_message and add_assistant_message: accept anything</h3>
+<pre><code class="language-python">from anthropic.types import Message
+
+def add_user_message(messages, content):
+    messages.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: content})
+
+def add_assistant_message(messages, content):
+    if isinstance(content, Message):
+        content = content.content
+    messages.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: content})
+</code></pre>
+<p class="cap"><em>Pass a string, a list of blocks, or a whole reply: the helpers store the right thing.</em></p>
+<p>The new <code>if</code> means you can write <code>add_assistant_message(messages, response)</code> and the helper takes <code>response.content</code> for you. That makes the classic mistake, saving only the text, harder to make.</p>
+<h3 id="p2-3-3-text-from-message-the-words-for-printing">3.3 text_from_message: the words, for printing</h3>
+<pre><code class="language-python">def text_from_message(reply):
+    return &quot;\n&quot;.join(block.text for block in reply.content if block.type == &quot;text&quot;)
+</code></pre>
+<p class="cap"><em>Same idea as <code>text_from</code> before: keep only the text blocks.</em></p>
+<p><strong>Helpers store every block, and print only the text.</strong> Storing and printing are different jobs.</p>
+<h2 id="p2-4-run-conversation-the-loop-in-code">4. run_conversation: the loop in code</h2>
+<p>This is the heart of the lesson. It's steps 1 to 3 from the last guide, wrapped in <code>while True</code>.</p>
+<pre><code class="language-python">def run_conversation(messages):
+    while True:
+        response = chat(messages, tools=tools)        # step 1: ask
+        add_assistant_message(messages, response)     # write it down
+        print(text_from_message(response))
+
+        if response.stop_reason != &quot;tool_use&quot;:        # done?
+            break
+
+        tool_results = run_tools(response)            # step 2: do the work
+        add_user_message(messages, tool_results)      # step 3: hand it back
+
+    return messages
+</code></pre>
+<p class="cap"><em>The loop. Each pass is one lap: ask, write it down, check, work, hand back.</em></p>
+<p>Read the <code>if</code> carefully. The loop stops when <code>stop_reason</code> is <strong>anything other than</strong> <code>"tool_use"</code>. Usually that's <code>"end_turn"</code>, but it could be <code>"max_tokens"</code> too, and the loop must stop then as well.</p>
+<p>The order inside the loop matters:</p>
+<ol>
+<li><strong>Save the reply before checking it.</strong> If you check first and <code>break</code>, the final answer never makes it into the history.</li>
+<li><strong>Run the tools only after the check.</strong> When Claude is done, there's nothing to run.</li>
+<li><strong>Hand the results back last.</strong> The next lap's <code>chat</code> call then carries them to Claude.</li>
+</ol>
+<p>There's no step 3 call to <code>create</code> inside the loop. The <em>next lap's</em> <code>chat</code> call is the call that sends your results. One call per lap, that's all.</p>
+<p><strong><code>while True</code> plus <code>break</code> means: keep going until Claude stops asking.</strong> You never count laps in advance.</p>
+<h2 id="p2-5-run-tools-one-answer-slip-per-request">5. run_tools: one answer slip per request</h2>
+<p>Sometimes Claude asks for several tools <strong>in the same reply</strong>. That happens when the requests don't depend on each other. Ask <em>"What's the date 30 days and 90 days after 2050-01-01?"</em> and Claude can send both requests at once:</p>
+<pre><code>stop_reason: &quot;tool_use&quot;
+content:
+  [text]      &quot;I'll work out both dates.&quot;
+  [tool_use]  id &quot;toolu_A&quot;  add_duration_to_datetime(&quot;2050-01-01&quot;, 30, &quot;days&quot;)
+  [tool_use]  id &quot;toolu_B&quot;  add_duration_to_datetime(&quot;2050-01-01&quot;, 90, &quot;days&quot;)
+</code></pre>
+<p class="cap"><em>One reply, two order tickets.</em></p>
+<p><code>run_tools</code> takes the whole reply and writes one answer slip for every ticket:</p>
+<pre><code class="language-python">import json
+
+def run_tools(reply):
+    tool_requests = [block for block in reply.content if block.type == &quot;tool_use&quot;]
+    tool_results = []
+    for request in tool_requests:
+        try:
+            output = run_tool(request.name, request.input)
+            tool_results.append({
+                &quot;type&quot;: &quot;tool_result&quot;,
+                &quot;tool_use_id&quot;: request.id,
+                &quot;content&quot;: json.dumps(output),
+                &quot;is_error&quot;: False,
+            })
+        except Exception as error:
+            tool_results.append({
+                &quot;type&quot;: &quot;tool_result&quot;,
+                &quot;tool_use_id&quot;: request.id,
+                &quot;content&quot;: f&quot;Error: {error}&quot;,
+                &quot;is_error&quot;: True,
+            })
+    return tool_results
+</code></pre>
+<p class="cap"><em><code>run_tools</code>: find every <code>tool_use</code> block, run each one, and collect the slips in a list.</em></p>
+<p>Line by line:</p>
+<ul>
+<li>The first line keeps only the <code>tool_use</code> blocks. Text and thinking blocks are skipped.</li>
+<li><code>run_tool(request.name, request.input)</code> does the actual work (chapter 6).</li>
+<li><code>json.dumps(output)</code> turns any output into text: a string, a number or a whole dictionary. <code>content</code> must be text.</li>
+<li>If a tool fails, the slip still goes back, with the error message and <code>is_error: True</code>. Claude reads it and can try again or tell the user.</li>
+</ul>
+<p>All the slips then go back in <strong>one</strong> <code>user</code> message:</p>
+<pre><code>[tool_result tool_use_id &quot;toolu_A&quot;, content &quot;Monday, January 31, 2050 ...&quot;]
+[tool_result tool_use_id &quot;toolu_B&quot;, content &quot;Friday, April 01, 2050 ...&quot;]
+</code></pre>
+<p class="cap"><em>Both answers in a single user message, matched by <code>tool_use_id</code>.</em></p>
+<p><strong>The rule here is: every <code>tool_use</code> block gets exactly one <code>tool_result</code>, and they all go back together in the next <code>user</code> message.</strong> Miss one, or split them across messages, and the API rejects the request.</p>
+<h2 id="p2-6-run-tool-the-switchboard">6. run_tool: the switchboard</h2>
+<p>With one tool, there was nothing to choose. With three, your code has to connect each request to the right function, like an old telephone switchboard.</p>
+<pre><code class="language-python">def run_tool(tool_name, tool_input):
+    if tool_name == &quot;get_current_datetime&quot;:
+        return get_current_datetime(**tool_input)
+    elif tool_name == &quot;add_duration_to_datetime&quot;:
+        return add_duration_to_datetime(**tool_input)
+    elif tool_name == &quot;set_reminder&quot;:
+        return set_reminder(**tool_input)
+    else:
+        raise ValueError(f&quot;Unknown tool: {tool_name}&quot;)
+</code></pre>
+<p class="cap"><em><code>run_tool</code>: read the name, call the matching function with the inputs unpacked.</em></p>
+<p>Notice what changed from the last guide. There, <code>run_tool(block)</code> did everything. Now the work is split in two:</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Function</th>
+<th>Takes</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_tools(reply)</code></td>
+<td>Claude's whole reply</td>
+<td>Finds every request, writes the answer slips, catches errors</td>
+</tr>
+<tr>
+<td><code>run_tool(tool_name, tool_input)</code></td>
+<td>One name and one input dictionary</td>
+<td>Calls the right function and returns its output</td>
+</tr>
+</tbody>
+</table></div>
+<p class="cap"><em>Two functions, two jobs. <code>run_tools</code> handles paperwork; <code>run_tool</code> only routes.</em></p>
+<p>The split keeps each part simple. When you add a tool, you touch only <code>run_tool</code>. The answer slips, ids and error handling never change.</p>
+<p>The <code>else</code> matters too. If Claude asks for a name you don't have, the error turns into a slip with <code>is_error: True</code> (chapter 5), and Claude finds out instead of your program crashing.</p>
+<p><strong>Every name in your schemas needs a branch in <code>run_tool</code>, spelled exactly the same.</strong></p>
+<h2 id="p2-7-adding-more-tools">7. Adding more tools</h2>
+<p>Adding a tool always takes the same four steps. Here they are for <code>add_duration_to_datetime</code>.</p>
+<p><strong>Step 1: write the function.</strong></p>
+<pre><code class="language-python">from datetime import datetime, timedelta
+
+def add_duration_to_datetime(datetime_str, duration=0, unit=&quot;days&quot;, input_format=&quot;%Y-%m-%d&quot;):
+    if unit not in (&quot;weeks&quot;, &quot;days&quot;, &quot;hours&quot;, &quot;minutes&quot;, &quot;seconds&quot;):
+        raise ValueError(f&quot;Unsupported unit: {unit}&quot;)
+    start = datetime.strptime(datetime_str, input_format)
+    result = start + timedelta(**{unit: duration})
+    return result.strftime(&quot;%A, %B %d, %Y %I:%M:%S %p&quot;)
+</code></pre>
+<p class="cap"><em>Add 177 days to "2050-01-01" and you get "Monday, June 27, 2050 12:00:00 AM".</em></p>
+<p><strong>Step 2: write its schema.</strong></p>
+<pre><code class="language-python">add_duration_to_datetime_schema = {
+    &quot;name&quot;: &quot;add_duration_to_datetime&quot;,
+    &quot;description&quot;: &quot;Add a duration to a date and return the new date. Use it for any date arithmetic.&quot;,
+    &quot;input_schema&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+            &quot;datetime_str&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;The starting date, e.g. 2050-01-01&quot;},
+            &quot;duration&quot;: {&quot;type&quot;: &quot;number&quot;, &quot;description&quot;: &quot;How many units to add (negative to subtract)&quot;},
+            &quot;unit&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;weeks&quot;, &quot;days&quot;, &quot;hours&quot;, &quot;minutes&quot;, &quot;seconds&quot;]},
+            &quot;input_format&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;strftime format of datetime_str. Default %Y-%m-%d&quot;},
+        },
+        &quot;required&quot;: [&quot;datetime_str&quot;, &quot;duration&quot;, &quot;unit&quot;],
+    },
+}
+</code></pre>
+<p class="cap"><em>Two new ideas: <code>enum</code> lists the only values <code>unit</code> may take, and <code>required</code> lists the inputs Claude must always send.</em></p>
+<p><strong>Step 3: add the schema to the <code>tools</code> list.</strong></p>
+<pre><code class="language-python">tools = [get_current_datetime_schema, add_duration_to_datetime_schema, set_reminder_schema]
+</code></pre>
+<p class="cap"><em>The list <code>run_conversation</code> passes to <code>chat</code> on every lap.</em></p>
+<p><strong>Step 4: add a branch in <code>run_tool</code></strong> (chapter 6).</p>
+<p>The third tool, <code>set_reminder</code>, follows the same four steps:</p>
+<pre><code class="language-python">def set_reminder(content, timestamp):
+    print(f&quot;--- Reminder set for {timestamp}: {content} ---&quot;)
+    return f&quot;Reminder set for {timestamp}&quot;
+
+set_reminder_schema = {
+    &quot;name&quot;: &quot;set_reminder&quot;,
+    &quot;description&quot;: &quot;Set a reminder for the user at a given date and time.&quot;,
+    &quot;input_schema&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+            &quot;content&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;What to remind the user about&quot;},
+            &quot;timestamp&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;When, e.g. 2050-06-27 09:00:00&quot;},
+        },
+        &quot;required&quot;: [&quot;content&quot;, &quot;timestamp&quot;],
+    },
+}
+</code></pre>
+<p class="cap"><em>A pretend reminder: it prints instead of saving anything, which is enough to learn with.</em></p>
+<p><strong>Skip step 3, and Claude never knows the tool exists. Skip step 4, and Claude asks for it but every call ends in an error slip.</strong></p>
+<h2 id="p2-8-one-conversation-lap-by-lap">8. One conversation, lap by lap</h2>
+<p>Let's run one real request through the loop and watch <code>messages</code> grow:</p>
+<p class="cap"><em>"Set a reminder for my doctor's appointment. It's 177 days after Jan 1st, 2050."</em></p>
+<p>Claude's exact wording will differ from what's shown here. The shape won't.</p>
+<h3 id="p2-lap-1-work-out-the-date">Lap 1: work out the date</h3>
+<pre><code>sent:   1. user  &quot;Set a reminder for my doctor's appointment. It's 177 days after Jan 1st, 2050.&quot;
+
+reply:  [text]      &quot;I'll work out the date first, then set the reminder.&quot;
+        [tool_use]  id &quot;toolu_1&quot;  add_duration_to_datetime(&quot;2050-01-01&quot;, 177, &quot;days&quot;)
+        stop_reason &quot;tool_use&quot;
+
+run_tools -&gt; [tool_result &quot;toolu_1&quot;: &quot;Monday, June 27, 2050 12:00:00 AM&quot;]
+</code></pre>
+<p class="cap"><em>Lap 1. Claude can't set the reminder yet, because it doesn't know the date.</em></p>
+<h3 id="p2-lap-2-set-the-reminder">Lap 2: set the reminder</h3>
+<pre><code>sent:   1. user       the question
+        2. assistant  [text] [tool_use toolu_1]
+        3. user       [tool_result toolu_1: &quot;Monday, June 27, 2050 ...&quot;]
+
+reply:  [tool_use]  id &quot;toolu_2&quot;  set_reminder(&quot;Doctor's appointment&quot;, &quot;2050-06-27 00:00:00&quot;)
+        stop_reason &quot;tool_use&quot;
+
+run_tools -&gt; [tool_result &quot;toolu_2&quot;: &quot;Reminder set for 2050-06-27 00:00:00&quot;]
+</code></pre>
+<p class="cap"><em>Lap 2. Claude used the first result to write the second request.</em></p>
+<h3 id="p2-lap-3-the-answer">Lap 3: the answer</h3>
+<pre><code>sent:   1-3. as above
+        4. assistant  [tool_use toolu_2]
+        5. user       [tool_result toolu_2: &quot;Reminder set for 2050-06-27 00:00:00&quot;]
+
+reply:  [text]  &quot;Done! Your reminder is set for Monday, June 27, 2050.&quot;
+        stop_reason &quot;end_turn&quot;   -&gt; break
+</code></pre>
+<p class="cap"><em>Lap 3. No tool request, so the loop stops. <code>messages</code> now holds 6 messages.</em></p>
+<p>Three laps, three calls, two tools. Nobody told the code it would be three: the loop just kept going until <code>stop_reason</code> stopped being <code>"tool_use"</code>.</p>
+<p>The history follows a strict rhythm: <strong>user, assistant, user, assistant, …</strong> Every <code>assistant</code> message with a <code>tool_use</code> is followed by a <code>user</code> message with its <code>tool_result</code>.</p>
+<p>One thing to expect on Sonnet 5.5: between tool calls, longer notes from Claude can arrive as thinking blocks, whose text is empty by default.<sup id="fnref-p2-2-2"><a class="footnote-ref" href="#fn-p2-2-2">2</a></sup> So some laps may print a blank line. That's normal.</p>
+<h2 id="p2-9-the-whole-program">9. The whole program</h2>
+<p>Everything from chapters 3 to 7 as one file, with the chapter that explains each part.</p>
+<pre><code class="language-python">import json
+from datetime import datetime, timedelta
+
+import anthropic
+from anthropic.types import Message
+
+client = anthropic.Anthropic()          # reads ANTHROPIC_API_KEY
+model = &quot;claude-sonnet-5-5&quot;
+
+
+# ---------- The tool functions: the real work (7) ----------
+def get_current_datetime(date_format=&quot;%Y-%m-%d %H:%M:%S&quot;):
+    return datetime.now().strftime(date_format)
+
+
+def add_duration_to_datetime(datetime_str, duration=0, unit=&quot;days&quot;, input_format=&quot;%Y-%m-%d&quot;):
+    if unit not in (&quot;weeks&quot;, &quot;days&quot;, &quot;hours&quot;, &quot;minutes&quot;, &quot;seconds&quot;):
+        raise ValueError(f&quot;Unsupported unit: {unit}&quot;)
+    start = datetime.strptime(datetime_str, input_format)
+    result = start + timedelta(**{unit: duration})
+    return result.strftime(&quot;%A, %B %d, %Y %I:%M:%S %p&quot;)
+
+
+def set_reminder(content, timestamp):
+    print(f&quot;--- Reminder set for {timestamp}: {content} ---&quot;)
+    return f&quot;Reminder set for {timestamp}&quot;
+
+
+# ---------- The schemas: the labels Claude reads (7) ----------
+get_current_datetime_schema = {
+    &quot;name&quot;: &quot;get_current_datetime&quot;,
+    &quot;description&quot;: &quot;Get the current local date and time.&quot;,
+    &quot;input_schema&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+            &quot;date_format&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;Python strftime format, e.g. %Y-%m-%d&quot;},
+        },
+    },
+}
+
+add_duration_to_datetime_schema = {
+    &quot;name&quot;: &quot;add_duration_to_datetime&quot;,
+    &quot;description&quot;: &quot;Add a duration to a date and return the new date. Use it for any date arithmetic.&quot;,
+    &quot;input_schema&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+            &quot;datetime_str&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;The starting date, e.g. 2050-01-01&quot;},
+            &quot;duration&quot;: {&quot;type&quot;: &quot;number&quot;, &quot;description&quot;: &quot;How many units to add (negative to subtract)&quot;},
+            &quot;unit&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;weeks&quot;, &quot;days&quot;, &quot;hours&quot;, &quot;minutes&quot;, &quot;seconds&quot;]},
+            &quot;input_format&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;strftime format of datetime_str. Default %Y-%m-%d&quot;},
+        },
+        &quot;required&quot;: [&quot;datetime_str&quot;, &quot;duration&quot;, &quot;unit&quot;],
+    },
+}
+
+set_reminder_schema = {
+    &quot;name&quot;: &quot;set_reminder&quot;,
+    &quot;description&quot;: &quot;Set a reminder for the user at a given date and time.&quot;,
+    &quot;input_schema&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+            &quot;content&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;What to remind the user about&quot;},
+            &quot;timestamp&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;When, e.g. 2050-06-27 09:00:00&quot;},
+        },
+        &quot;required&quot;: [&quot;content&quot;, &quot;timestamp&quot;],
+    },
+}
+
+tools = [get_current_datetime_schema, add_duration_to_datetime_schema, set_reminder_schema]
+
+
+# ---------- The helpers: bookkeeping (3) ----------
+def add_user_message(messages, content):
+    if isinstance(content, Message):
+        content = content.content
+    messages.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: content})
+
+
+def add_assistant_message(messages, content):
+    if isinstance(content, Message):
+        content = content.content
+    messages.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: content})
+
+
+def chat(messages, system=None, tools=None):
+    params = {&quot;model&quot;: model, &quot;max_tokens&quot;: 1000, &quot;messages&quot;: messages}
+    if tools:
+        params[&quot;tools&quot;] = tools
+    if system:
+        params[&quot;system&quot;] = system
+    return client.messages.create(**params)
+
+
+def text_from_message(reply):
+    return &quot;\n&quot;.join(block.text for block in reply.content if block.type == &quot;text&quot;)
+
+
+# ---------- The switchboard: picks the function by name (6) ----------
+def run_tool(tool_name, tool_input):
+    if tool_name == &quot;get_current_datetime&quot;:
+        return get_current_datetime(**tool_input)
+    elif tool_name == &quot;add_duration_to_datetime&quot;:
+        return add_duration_to_datetime(**tool_input)
+    elif tool_name == &quot;set_reminder&quot;:
+        return set_reminder(**tool_input)
+    else:
+        raise ValueError(f&quot;Unknown tool: {tool_name}&quot;)
+
+
+# ---------- One answer slip per request (5) ----------
+def run_tools(reply):
+    tool_requests = [block for block in reply.content if block.type == &quot;tool_use&quot;]
+    tool_results = []
+    for request in tool_requests:
+        try:
+            output = run_tool(request.name, request.input)
+            tool_results.append({
+                &quot;type&quot;: &quot;tool_result&quot;,
+                &quot;tool_use_id&quot;: request.id,
+                &quot;content&quot;: json.dumps(output),
+                &quot;is_error&quot;: False,
+            })
+        except Exception as error:
+            tool_results.append({
+                &quot;type&quot;: &quot;tool_result&quot;,
+                &quot;tool_use_id&quot;: request.id,
+                &quot;content&quot;: f&quot;Error: {error}&quot;,
+                &quot;is_error&quot;: True,
+            })
+    return tool_results
+
+
+# ---------- The loop (4) ----------
+def run_conversation(messages):
+    while True:
+        response = chat(messages, tools=tools)
+        add_assistant_message(messages, response)
+        print(text_from_message(response))
+
+        if response.stop_reason != &quot;tool_use&quot;:
+            break
+
+        tool_results = run_tools(response)
+        add_user_message(messages, tool_results)
+
+    return messages
+
+
+messages = []
+add_user_message(
+    messages,
+    &quot;Set a reminder for my doctor's appointment. It's 177 days after Jan 1st, 2050.&quot;,
+)
+run_conversation(messages)
+</code></pre>
+<p class="cap"><em>A complete program. Save it as a <code>.py</code> file and run it with your API key set.</em></p>
+<p>I ran it with pretend Claude replies, not the real API. It went through three laps, answered two requests from one reply, and sent an error slip for an unknown tool name. The date maths checks out: 177 days after January 1, 2050 is Monday, June 27, 2050.</p>
+<h2 id="p2-10-mix-ups-and-how-to-spot-them">10. Mix-ups, and how to spot them</h2>
+<p>Loops and several tools bring new ways to go wrong. Each one breaks a rule from the chapters above.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>What you see</th>
+<th>What went wrong</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The loop never stops</td>
+<td>There's no <code>break</code>, or it waits for something that never happens</td>
+<td><code>if response.stop_reason != "tool_use": break</code> (4)</td>
+</tr>
+<tr>
+<td>Claude's final answer is missing from <code>messages</code></td>
+<td>The code checked <code>stop_reason</code> and broke out before saving the reply</td>
+<td>Save first, then check (4)</td>
+</tr>
+<tr>
+<td>An API error: a <code>tool_use</code> has no matching <code>tool_result</code></td>
+<td>Only the first request got a slip, or the slips went back in separate messages</td>
+<td>One slip per request, all in one <code>user</code> message (5)</td>
+</tr>
+<tr>
+<td>Claude never uses the new tool</td>
+<td>Its schema isn't in the <code>tools</code> list</td>
+<td>Step 3 of adding a tool (7)</td>
+</tr>
+<tr>
+<td>Every call to the new tool comes back as <code>Error: Unknown tool</code></td>
+<td>No branch in <code>run_tool</code>, or the name is spelled differently</td>
+<td>Step 4 of adding a tool (6)</td>
+</tr>
+<tr>
+<td>Claude does the date maths itself, and gets it wrong</td>
+<td>The description doesn't say when to use the tool</td>
+<td>Say it in the <code>description</code> (7)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="cap"><em>Six mix-ups. Read the symptom first: it usually points to the broken rule.</em></p>
+<p>One safety tip while you're learning: swap <code>while True:</code> for <code>for lap in range(10):</code>. If something goes wrong, the loop stops after 10 laps instead of calling the API forever.</p>
+<h2 id="p2-11-what-comes-next">11. What comes next</h2>
+<p>You now have the loop that the rest of the tool-use chapter builds on.</p>
+<p>The next lessons are fine-grained tool calling, then two tools that Anthropic provides for you: the text edit tool and the web search tool.</p>
+<p>The tools change. The loop stays: ask, write it down, check, do the work, hand it back.</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn-p2-2-1">
+<p>Quick, which months have 31 days? Exactly.&#160;<a class="footnote-backref" href="#fnref-p2-2-1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn-p2-2-2">
+<p>See <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5">Prompting Claude Sonnet 5.5</a>. The notes are still there, still saved in <code>messages</code>; they just aren't printed.&#160;<a class="footnote-backref" href="#fnref-p2-2-2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div></article>
+    <div class="prevnext"><a class="pn" href="#sending-tool-results"><span>Previous</span>How Claude uses your tools: sending results back, from zero</a></div>
+  </div>
+</section>
+
+<section class="view" data-view="projects" hidden>
+  <div class="wrap" style="padding:56px 24px 80px">
+    <nav class="crumbs"><a href="#home">Home</a><i>›</i><b>Projects</b></nav>
+    <h1 style="font-size:clamp(40px,6vw,62px)">Projects</h1>
+    <p style="color:var(--mute);font-size:19px;max-width:36em;margin:20px 0 36px">Things I build while learning, with what each one does and where to see it.</p>
+    <div class="grid">
+      <div class="blank"><span class="todo">To fill in</span><b>Project name</b>One sentence on what it does and what you used to build it.<br>Link to the code or a live demo.</div>
+      <div class="blank"><span class="todo">To fill in</span><b>Project name</b>One sentence on what it does and what you used to build it.<br>Link to the code or a live demo.</div>
+      <div class="blank"><span class="todo">To fill in</span><b>Project name</b>One sentence on what it does and what you used to build it.<br>Link to the code or a live demo.</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;margin-top:40px}
+.cv h2{font-size:24px;margin-bottom:16px}
+.cv .blank{margin-bottom:16px}
+@media(max-width:820px){.cv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" data-view="about" hidden>
+  <div class="wrap" style="padding:56px 24px 80px">
+    <nav class="crumbs"><a href="#home">Home</a><i>›</i><b>About &amp; CV</b></nav>
+    <h1 style="font-size:clamp(40px,6vw,62px)">About &amp; CV</h1>
+    <div class="blank" style="margin-top:28px;max-width:820px"><span class="todo">To fill in</span><b>About me</b>A short paragraph: who you are, what you're working on, and what you want to build next.</div>
+    <div class="cv">
+      <div>
+        <h2>Skills</h2>
+        <div class="blank"><span class="todo">To fill in</span>Languages, tools and frameworks, for example Python and the Claude API.</div>
+        <h2>Education</h2>
+        <div class="blank"><span class="todo">To fill in</span>School or course, subject, and years.</div>
+      </div>
+      <div>
+        <h2>Experience</h2>
+        <div class="blank"><span class="todo">To fill in</span><b>Role · Company</b>Start – end dates. Two or three lines on what you did and what came of it.</div>
+        <div class="blank"><span class="todo">To fill in</span><b>Role · Company</b>Start – end dates. Two or three lines on what you did and what came of it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+</style>
+<footer>
+  <div class="wrap">
+    <span>abdellahelmadoufi.ai</span>
+    <span><a href="#blog">Blog</a> · <a href="#projects">Projects</a> · <a href="#about">About &amp; CV</a></span>
+  </div>
+</footer>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+{
+  const views = [...document.querySelectorAll('.view')];
+  const names = new Set(views.map(v => v.dataset.view));
+  const show = () => {
+    let name = location.hash.slice(1);
+    if (!names.has(name)) name = 'home';
+    views.forEach(v => { v.hidden = v.dataset.view !== name; });
+    document.querySelectorAll('[data-nav]').forEach(a => {
+      const on = a.dataset.nav === name || (a.dataset.nav === 'blog' && !['home','blog','projects','about'].includes(name));
+      a.classList.toggle('on', on);
+    });
+    window.scrollTo(0, 0);
+  };
+  window.addEventListener('hashchange', show);
+  show();
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-to]');
+    if (t) { e.preventDefault(); document.getElementById(t.dataset.to)?.scrollIntoView({ behavior: 'smooth' }); return; }
+    const f = e.target.closest('a[href^="#fn"]');
+    if (f) { e.preventDefault(); document.getElementById(f.getAttribute('href').slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  });
+
+  document.querySelectorAll('article pre').forEach(pre => {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+    pre.appendChild(b);
+  });
+
+  try { window.hljs && hljs.highlightAll(); } catch {}
+}
+</script>
+</body>
+</html>
